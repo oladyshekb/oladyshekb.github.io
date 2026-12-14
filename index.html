@@ -63,7 +63,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   background: radial-gradient(circle closest-side, rgba(255,117,66,.85) 0%, rgba(226,90,40,.66) 14%, rgba(196,76,36,.42) 30%, rgba(150,58,30,.22) 50%, rgba(100,40,24,.08) 72%, transparent 100%); }
 .role { display: flex; align-items: center; gap: 12px; color: var(--fg); font-size: 18px; font-weight: 400; }
 .role::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-.manifest span { display: block; white-space: nowrap; }
+.manifest span { display: block; white-space: normal; }
 .manifest { margin-top: 24px; color: var(--fg); font-size: clamp(36px, 5.6vw, 64px); line-height: 1.04; font-weight: 400; letter-spacing: -.028em; text-wrap: balance; }
 .about { margin-top: 24px; }
 .about span { display: block; }
@@ -145,7 +145,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .hero::before { left: 80%; top: 22%; width: 700px; height: 700px; }
   .role { align-items: flex-start; font-size: 16px; }
   .role::before { margin-top: .45em; }
-  .manifest { font-size: min(32px, calc((100vw - 88px) / 12.8)); }
+  .manifest { font-size: clamp(24px, 6.5vw, 32px); }
   .grid { grid-template-columns: 1fr; }
   .skills i:nth-of-type(2) { display: none; }
   .h2.skills { font-size: 20px; }
@@ -184,7 +184,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <main class="wrap">
   <section class="card hero">
     <p class="role rise">Лада Белык · UI/UX-дизайнер · B2B и финтех</p>
-    <h1 class="manifest rise" style="--d:80ms"><span>Проектирую интерфейсы,</span> <span>которые помогают пользователю</span> <span>решать задачи</span></h1>
+    <h1 class="manifest rise" style="--d:80ms"><span>Проектирую интерфейсы,</span> <span>которые помогают</span> <span>пользователю решать задачи</span></h1>
     <p class="about rise" style="--d:160ms"><span>2 года в B2B-компании, коммерческие проекты с 2021 года.</span> <span>Проектирую веб- и мобильные интерфейсы от пользовательских сценариев до финального UI.</span> <span>Использую AI для быстрой проработки идей и прототипов.</span></p>
     <div class="hero-btns rise" style="--d:240ms">
       <a class="btn btn-fill" href="#cases">смотреть кейсы</a>
