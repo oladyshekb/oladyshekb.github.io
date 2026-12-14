@@ -151,5 +151,36 @@ ym(113940845, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true
 (function(){var k='ck-ok',b=document.getElementById('ck');try{if(localStorage.getItem(k))return;}catch(e){}
 b.hidden=false;document.getElementById('ckOk').addEventListener('click',function(){b.hidden=true;try{localStorage.setItem(k,'1');}catch(e){}});})();
 </script>
+<script id="ru-typography">
+/* Keep short Russian function words with the following word at any viewport width. */
+(function () {
+  var words = /(^|[^А-Яа-яЁёA-Za-z0-9])([авикосуя]|во|до|за|из|ко|на|не|ни|но|об|от|по|со|то|уже|для|без|над|под|при|про|или|что|как|где)([ \t]+)(?=[«„“(]*[А-Яа-яЁёA-Za-z0-9])/gi;
+  function fix(s) {
+    var prev;
+    do { prev = s; s = s.replace(words, '$1$2\u00a0'); } while (s !== prev);
+    return s.replace(/([А-Яа-яЁёA-Za-z0-9»”])([ \t]+)(же|ли|бы|б)(?=[\s.,!?;:»”]|$)/gi, '$1\u00a0$3');
+  }
+  function apply(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n) {
+        return !n.parentElement || n.parentElement.closest('script,style,textarea,pre,code,svg,math,[contenteditable]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(n) { var s = fix(n.nodeValue); if (s !== n.nodeValue) n.nodeValue = s; });
+  }
+  function start() {
+    apply(document.body);
+    new MutationObserver(function(records) {
+      records.forEach(function(r) {
+        if (r.type === 'characterData') { if (r.target.parentElement && !r.target.parentElement.closest('script,style,textarea,pre,code,svg,math,[contenteditable]')) { var s=fix(r.target.nodeValue); if(s!==r.target.nodeValue) r.target.nodeValue=s; } }
+        else r.addedNodes.forEach(function(n) { if(n.nodeType===1 && !n.closest('script,style,textarea,pre,code,svg,math,[contenteditable]')) apply(n); else if(n.nodeType===3 && n.parentElement && !n.parentElement.closest('script,style,textarea,pre,code,svg,math,[contenteditable]')) {var s=fix(n.nodeValue);if(s!==n.nodeValue)n.nodeValue=s;} });
+      });
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
 </body>
 </html>
